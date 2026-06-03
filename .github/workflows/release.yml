@@ -1,0 +1,59 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: windows-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.0.x'
+
+    - name: Restore dependencies
+      run: dotnet restore
+
+    - name: Build
+      run: dotnet build -c Release --no-restore
+
+    - name: Publish
+      run: dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o ./publish
+
+    - name: Create zip package
+      shell: pwsh
+      run: |
+        Compress-Archive -Path ./publish/SvgToPng.exe -DestinationPath ./SvgToPng-${{ github.ref_name }}-win-x64.zip
+
+    - name: Create Release
+      uses: softprops/action-gh-release@v1
+      with:
+        files: ./SvgToPng-${{ github.ref_name }}-win-x64.zip
+        title: SvgToPng ${{ github.ref_name }}
+        body: |
+          ## SVG to PNG 转换器 ${{ github.ref_name }}
+          
+          ### 功能特性
+          - SVG 文件导入：支持打开 SVG 文件或直接粘贴 SVG 代码
+          - 拖拽支持：可直接将 SVG 文件拖拽到窗口中
+          - 实时预览：支持预览 SVG 转换后的 PNG 效果
+          - 多种缩放模式：预设比例（25%、50%、100%、200%、400%）和自定义分辨率
+          - 保存功能：支持保存为 PNG 图片或 SVG 文件
+          - 独立运行：无需安装 .NET 运行时
+          
+          ### 下载
+          下载 `SvgToPng-${{ github.ref_name }}-win-x64.zip`，解压后双击 `SvgToPng.exe` 即可运行。
+          
+          ### 系统要求
+          - Windows 10/11 (x64)
+        draft: false
+        prerelease: false
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

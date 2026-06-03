@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- 现代蓝紫渐变背景 -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#667eea"/>
+      <stop offset="100%" stop-color="#764ba2"/>
+    </linearGradient>
+    
+    <!-- 柔和投影，增加立体感 -->
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+    
+    <!-- 玻璃拟态效果，用于内部卡片 -->
+    <linearGradient id="glass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- 主背景：圆角矩形 (Windows 11 风格) -->
+  <rect x="32" y="32" width="448" height="448" rx="112" fill="url(#bgGrad)" filter="url(#shadow)"/>
+  
+  <!-- 内部装饰圆圈，增加层次感 -->
+  <circle cx="256" cy="256" r="180" fill="#ffffff" fill-opacity="0.08"/>
+  
+  <!-- 左侧：SVG 符号 (代码与矢量节点) - 已放大并增强对比度 -->
+  <g transform="translate(80, 156)">
+    <!-- 文档背景 -->
+    <rect x="0" y="0" width="140" height="180" rx="24" fill="url(#glass)"/>
+    
+    <!-- SVG 文字标签 -->
+    <text x="70" y="42" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="28" fill="#667eea" text-anchor="middle" letter-spacing="1">SVG</text>
+    
+    <!-- 代码符号 < > (加粗、放大、纯白高对比度) -->
+    <path d="M45 70 L15 105 L45 140" stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M95 70 L125 105 L95 140" stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <!-- 矢量贝塞尔曲线节点点缀 (放大) -->
+    <circle cx="30" cy="160" r="8" fill="#764ba2"/>
+    <circle cx="70" cy="160" r="8" fill="#764ba2"/>
+    <circle cx="110" cy="160" r="8" fill="#764ba2"/>
+    <path d="M30 160 L70 160 L110 160" stroke="#764ba2" stroke-width="4" fill="none" opacity="0.6"/>
+  </g>
+
+  <!-- 中间：转换箭头 (已放大加粗) -->
+  <g transform="translate(210, 226)">
+    <path d="M0 30 L65 30" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
+    <path d="M50 12 L70 30 L50 48" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <!-- 箭头尾部装饰点 -->
+    <circle cx="0" cy="30" r="8" fill="#ffffff"/>
+  </g>
+
+  <!-- 右侧：PNG 符号 (图片) - 已同步放大 -->
+  <g transform="translate(292, 156)">
+    <!-- 文档背景 -->
+    <rect x="0" y="0" width="140" height="180" rx="24" fill="url(#glass)"/>
+    
+    <!-- PNG 文字标签 -->
+    <text x="70" y="42" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="28" fill="#764ba2" text-anchor="middle" letter-spacing="1">PNG</text>
+    
+    <!-- 图片内容：山和太阳 (按比例放大) -->
+    <rect x="15" y="65" width="110" height="85" rx="12" fill="#667eea" fill-opacity="0.25"/>
+    <path d="M15 130 L55 80 L95 130 Z" fill="#ffffff" fill-opacity="0.9"/>
+    <path d="M75 130 L110 85 L145 130 Z" fill="#ffffff" fill-opacity="0.6"/>
+    <circle cx="105" cy="80" r="14" fill="#ffd700"/>
+  </g>
+</svg>
